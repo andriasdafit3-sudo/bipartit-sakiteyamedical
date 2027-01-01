@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background: #f4f6f9; color: #1f2937; padding: 16px; line-height: 1.6; }
-    .wrap { max-width: 720px; margin: 0 auto; }
+    .wrap { max-width: 760px; margin: 0 auto; }
     .box { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     h1, h2 { color: #0f4c81; margin-bottom: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -25,9 +25,34 @@
       font-weight: 700;
       font-size: 16px;
       margin-top: 14px;
+      border: none;
+      cursor: pointer;
     }
     .btn:hover { background: #0c3d68; }
     .note { font-size: 13px; color: #6b7280; margin-top: 10px; text-align: center; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .search { flex: 1; min-width: 180px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .btn-sm {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #0f4c81;
+      background: #0f4c81;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm.secondary { background: #fff; color: #0f4c81; }
+    .btn-sm:hover { opacity: 0.92; }
+
+    .respon-list { display: grid; gap: 10px; }
+    .respon-card { border: 1px solid #e5e7eb; border-left: 4px solid #0f4c81; border-radius: 8px; padding: 12px 14px; background: #f9fafb; }
+    .respon-row { font-size: 14px; margin-bottom: 4px; }
+    .respon-row:last-child { margin-bottom: 0; }
+    .respon-key { font-weight: 700; color: #0f4c81; }
+    .status-msg { font-size: 13px; color: #6b7280; padding: 10px 0; }
+    .error-msg { font-size: 13px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; }
   </style>
 </head>
 <body>
@@ -43,20 +68,4 @@
         <div class="member"><div class="role">Ketua</div><div>Andrias Dafit Setiawan</div></div>
         <div class="member"><div class="role">Wakil</div><div>Faizal Nur Kholik</div></div>
         <div class="member"><div class="role">Sekretaris</div><div>Runi Amalia Putri</div></div>
-        <div class="member"><div class="role">Anggota</div><div>Prabowo Irianto</div></div>
-        <div class="member"><div class="role">Anggota</div><div>Laili Masruroh</div></div>
-        <div class="member"><div class="role">Anggota</div><div>Natasya Nur Widya</div></div>
-      </div>
-    </div>
-
-    <div class="box">
-      <h2>Kotak Aspirasi Karyawan</h2>
-      <p>Sampaikan saran, masukan, atau aspirasi Anda secara aman dan privat melalui formulir resmi Tim Bipartit:</p>
-      <a class="btn" href="https://forms.gle/ofoJgBJz1vdmMgkC7" target="_blank" rel="noopener">
-        Isi Formulir Aspirasi
-      </a>
-      <p class="note">Jawaban akan langsung masuk ke database internal Tim Bipartit.</p>
-    </div>
-  </div>
-</body>
-</html>
+        <div
