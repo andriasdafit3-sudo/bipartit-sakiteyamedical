@@ -3,69 +3,351 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tim Bipartit | PT Sakiteya Medical Indonesia</title>
+  <title>Portal Resmi Karyawan | LKS Bipartit PT Sakiteya Medical Indonesia</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #f4f6f9; color: #1f2937; padding: 16px; line-height: 1.6; }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    .box { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    h1, h2 { color: #0f4c81; margin-bottom: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
-    .member { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; background: #f9fafb; }
-    .role { font-size: 12px; color: #008b8b; font-weight: 700; text-transform: uppercase; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #eaf4ee; color: #1f2937; line-height: 1.6; }
+
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #166534 55%, #15803d 100%);
+      color: #fff;
+      padding: 32px 16px 28px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f0fdf4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 26px; line-height: 1.25; margin-bottom: 10px; }
+    .hero p { font-size: 14px; color: #dcfce7; max-width: 600px; margin: 0 auto; }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid #d1fae5;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.06);
+    }
+    .nav {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #14532d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav a:hover { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .wrap { max-width: 780px; margin: 0 auto; padding: 16px; }
+    .box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #d1fae5;
+      box-shadow: 0 3px 12px rgba(20, 83, 45, 0.06);
+    }
+    .box h2 { color: #14532d; font-size: 19px; margin-bottom: 8px; }
+    .box p { font-size: 14px; color: #374151; }
+
     .btn {
       display: block;
       width: 100%;
       text-align: center;
-      background: #0f4c81;
+      background: #15803d;
       color: #fff;
       text-decoration: none;
       padding: 14px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 16px;
       margin-top: 14px;
       border: none;
       cursor: pointer;
     }
-    .btn:hover { background: #0c3d68; }
-    .note { font-size: 13px; color: #6b7280; margin-top: 10px; text-align: center; }
+    .btn:hover { background: #166534; }
+    .note { font-size: 12px; color: #6b7280; margin-top: 10px; text-align: center; }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
-    .search { flex: 1; min-width: 180px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-    .btn-sm {
-      padding: 9px 12px;
+    .alur-list { display: grid; gap: 10px; margin-top: 12px; }
+    .alur-item {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
       border-radius: 8px;
-      border: 1px solid #0f4c81;
-      background: #0f4c81;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+    .search {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border: 1px solid #86efac;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search:focus { border-color: #15803d; }
+    .btn-sm {
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid #15803d;
+      background: #15803d;
       color: #fff;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-sm.secondary { background: #fff; color: #0f4c81; }
+    .btn-sm.secondary { background: #f0fdf4; color: #14532d; }
     .btn-sm:hover { opacity: 0.92; }
 
+    .status-msg { font-size: 13px; color: #4b5563; margin-bottom: 10px; }
+    .error-msg {
+      font-size: 13px;
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
     .respon-list { display: grid; gap: 10px; }
-    .respon-card { border: 1px solid #e5e7eb; border-left: 4px solid #0f4c81; border-radius: 8px; padding: 12px 14px; background: #f9fafb; }
-    .respon-row { font-size: 14px; margin-bottom: 4px; }
+    .respon-card {
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f0fdf4;
+    }
+    .respon-row { font-size: 13.5px; margin-bottom: 4px; word-break: break-word; }
     .respon-row:last-child { margin-bottom: 0; }
-    .respon-key { font-weight: 700; color: #0f4c81; }
-    .status-msg { font-size: 13px; color: #6b7280; padding: 10px 0; }
-    .error-msg { font-size: 13px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; }
+    .respon-key { font-weight: 700; color: #14532d; }
+
+    .member-list { display: grid; gap: 10px; margin-top: 12px; }
+    .member {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f9fefb;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #15803d;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .role { font-size: 11px; color: #15803d; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .name { font-size: 15px; font-weight: 700; color: #111827; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      padding: 18px 16px 32px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="box">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">Portal Resmi Karyawan</div>
       <h1>LKS Bipartit PT Sakiteya Medical Indonesia</h1>
-      <p>Wadah komunikasi, konsultasi, dan penyampaian aspirasi karyawan secara musyawarah untuk mufakat.</p>
+      <p>Komunikasi dua arah antara karyawan, Tim Bipartit, dan manajemen secara musyawarah untuk mufakat.</p>
     </div>
+  </header>
 
-    <div class="box">
+  <nav class="nav-wrap">
+    <div class="nav">
+      <a href="#kotak-aspirasi">Kotak Aspirasi</a>
+      <a href="#alur-2-arah">Alur 2 Arah</a>
+      <a href="#respon-aspirasi">Pengumuman &amp; Respon</a>
+      <a href="#pengurus">Pengurus</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="kotak-aspirasi" class="box">
+      <h2>Kotak Aspirasi Karyawan</h2>
+      <p>
+        Sampaikan saran, masukan, atau keluhan secara aman dan privat. Data mentah hanya dibaca Tim Bipartit untuk dibahas bersama manajemen.
+      </p>
+      <a class="btn" href="https://forms.gle/ofoJgBJz1vdmMgkC7" target="_blank" rel="noopener">
+        Isi Formulir Aspirasi
+      </a>
+      <p class="note">Tersinkron ke formulir resmi &amp; spreadsheet Aspirasi Karyawan Sakiteya.</p>
+    </section>
+
+    <section id="alur-2-arah" class="box">
+      <h2>Alur Komunikasi 2 Arah</h2>
+      <div class="alur-list">
+        <div class="alur-item"><strong>1. Input Aspirasi:</strong> Karyawan mengisi formulir resmi secara aman.</div>
+        <div class="alur-item"><strong>2. Rekap &amp; Pembahasan:</strong> Tim Bipartit mengelompokkan topik dan membahasnya bersama manajemen.</div>
+        <div class="alur-item"><strong>3. Publikasi Respon:</strong> Jawaban / tindak lanjut ditampilkan pada bagian rekap di bawah agar dapat dibagikan.</div>
+      </div>
+    </section>
+
+    <section id="respon-aspirasi" class="box">
+      <h2>Pengumuman &amp; Respon Aspirasi</h2>
+      <p>
+        Rekap otomatis dari tab <strong>Form Respon Aspirasi</strong> yang siap dibagikan ke karyawan.
+      </p>
+      <div class="toolbar">
+        <input id="cariAspirasi" class="search" type="search" placeholder="Cari topik, isi, atau status..." />
+        <button id="btnRefreshAspirasi" class="btn-sm" type="button">Refresh</button>
+        <button id="btnSalinLink" class="btn-sm secondary" type="button">Salin Link Rekap</button>
+      </div>
+      <div id="statusAspirasi" class="status-msg">Memuat data respon dari Google Sheet...</div>
+      <div id="listAspirasi" class="respon-list"></div>
+    </section>
+
+    <section id="pengurus" class="box">
       <h2>Susunan Pengurus</h2>
-      <div class="grid">
-        <div class="member"><div class="role">Ketua</div><div>Andrias Dafit Setiawan</div></div>
-        <div class="member"><div class="role">Wakil</div><div>Faizal Nur Kholik</div></div>
-        <div class="member"><div class="role">Sekretaris</div><div>Runi Amalia Putri</div></div>
-        <div
+      <div class="member-list">
+        <div class="member">
+          <div class="avatar">AD</div>
+          <div><div class="role">Ketua</div><div class="name">Andrias Dafit Setiawan</div></div>
+        </div>
+        <div class="member">
+          <div class="avatar">FN</div>
+          <div><div class="role">Wakil</div><div class="name">Faizal Nur Kholik</div></div>
+        </div>
+        <div class="member">
+          <div class="avatar">RA</div>
+          <div><div class="role">Sekretaris</div><div class="name">Rhuni Amalia Putri</div></div>
+        </div>
+        <div class="member">
+          <div class="avatar">PI</div>
+          <div><div class="role">Anggota</div><div class="name">Prabowo Irianto</div></div>
+        </div>
+        <div class="member">
+          <div class="avatar">LM</div>
+          <div><div class="role">Anggota</div><div class="name">Laili Masruroh</div></div>
+        </div>
+        <div class="member">
+          <div class="avatar">NN</div>
+          <div><div class="role">Anggota</div><div class="name">Natasya Nur Widya</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 LKS Bipartit PT Sakiteya Medical Indonesia</footer>
+
+  <script>
+    (function () {
+      const API_URL = "https://script.google.com/macros/s/AKfycbwQbZXl8uymh5S9p7n0j5ioFR9M5pZV-yiuh5bateOLTtP5Pjl78tdoUxPw_bAhcwm3TA/exec";
+      let rowsCache = [];
+
+      function esc(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        const q = (document.getElementById("cariAspirasi").value || "").trim().toLowerCase();
+        const statusEl = document.getElementById("statusAspirasi");
+        const listEl = document.getElementById("listAspirasi");
+
+        statusEl.className = "status-msg";
+
+        const filtered = rowsCache.filter((row) =>
+          Object.values(row).some((v) => String(v ?? "").toLowerCase().includes(q))
+        );
+
+        if (!rowsCache.length) {
+          statusEl.textContent = "Belum ada respon di tab Form Respon Aspirasi.";
+          listEl.innerHTML = "";
+          return;
+        }
+
+        statusEl.textContent = `Menampilkan ${filtered.length} dari ${rowsCache.length} respon.`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="status-msg">Tidak ada respon yang cocok dengan pencarian.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .slice()
+          .reverse()
+          .map((row) => {
+            const lines = Object.entries(row)
+              .map(([k, v]) => `<div class="respon-row"><span class="respon-key">${esc(k)}:</span> ${esc(v || "-")}</div>`)
+              .join("");
+            return `<article class="respon-card">${lines}</article>`;
+          })
+          .join("");
+      }
+
+      async function load() {
+        const statusEl = document.getElementById("statusAspirasi");
+        const listEl = document.getElementById("listAspirasi");
+        statusEl.className = "status-msg";
+        statusEl.textContent = "Memuat respon dari Google Sheet...";
+        listEl.innerHTML = "";
+
+        try {
+          const res = await fetch(API_URL, { cache: "no-store" });
+          const json = await res.json();
+          if (!json.ok) {
+            throw new Error(json.error || "Gagal membaca tab Form Respon Aspirasi.");
+          }
+          rowsCache = Array.isArray(json.data) ? json.data : [];
+          render();
+        } catch (err) {
+          statusEl.className = "error-msg";
+          statusEl.textContent = "Gagal memuat respon: " + err.message;
+        }
+      }
+
+      document.getElementById("btnRefreshAspirasi").addEventListener("click", load);
+      document.getElementById("cariAspirasi").addEventListener("input", render);
+      document.getElementById("btnSalinLink").addEventListener("click", async () => {
+        const shareUrl = `${location.origin}${location.pathname}#respon-aspirasi`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          alert("Link rekap berhasil disalin:\n" + shareUrl);
+        } catch (_) {
+          prompt("Salin link rekap ini:", shareUrl);
+        }
+      });
+
+      load();
+    })();
+  </script>
+</body>
+</html>
